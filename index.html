@@ -390,6 +390,41 @@ function render(data) {
     grid.appendChild(end);
 }
 
+/* ONE-DAY OUTLOOK SNAPSHOT (15 DECEMBER 2026) */
+const manualSnapshot = {
+    "date": "2026-12-15",
+    "rooms": [
+        {
+            "name": "Meeting Room 1.22",
+            "availability": "0011111111111111000111100000000000000000"
+        },
+        {
+            "name": "Meeting Room 1.23",
+            "availability": "0000011011001100000000000000001111111100"
+        },
+        {
+            "name": "Meeting Room 1.24",
+            "availability": "0000001111000000000000000000000000110000"
+        },
+        {
+            "name": "Meeting Room 1.25",
+            "availability": "0000000010110000000011000000000000000000"
+        }
+    ]
+};
+
+function renderFallback(message) {
+    const status = document.getElementById("updated");
+    if (todayKey() === manualSnapshot.date &&
+        Date.now() < Date.parse("2026-12-15T19:00:00Z")) {
+        render(manualSnapshot);
+        status.textContent = "Outlook snapshot: 15 Dec, 10:10 GMT (not live)";
+    } else {
+        render(null);
+        status.textContent = message;
+    }
+}
+
 /* RETRIEVE BOOKING DATA */
 
 async function loadBookings() {
@@ -417,13 +452,13 @@ async function loadBookings() {
             data.date !== todayKey() ||
             !Number.isFinite(age) ||
             age < -60000 ||
-            age > 15 * 60 * 1000
+            age > 15 * 60 * 1000 ||
+            !data.rooms?.some(room =>
+                normaliseAvailability(room.availability).match(/[01]/)
+            )
         ) {
 
-            render(null);
-
-            document.getElementById("updated").textContent =
-                "Booking data is outdated - awaiting update";
+            renderFallback("Live booking data unavailable - awaiting update");
 
             return;
         }
@@ -438,10 +473,7 @@ async function loadBookings() {
 
     } catch (error) {
 
-        render(null);
-
-        document.getElementById("updated").textContent =
-            "Booking data unavailable - awaiting connection";
+        renderFallback("Booking data unavailable - awaiting connection");
 
     }
 
