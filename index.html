@@ -390,25 +390,25 @@ function render(data) {
     grid.appendChild(end);
 }
 
-/* ONE-DAY OUTLOOK SNAPSHOT (15 DECEMBER 2026) */
+/* ONE-DAY OUTLOOK SNAPSHOT (16 DECEMBER 2026) */
 const manualSnapshot = {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "rooms": [
         {
             "name": "Meeting Room 1.22",
-            "availability": "0011111111111111000111100000000000000000"
+            "availability": "0000000011100000000000001111000011000000"
         },
         {
             "name": "Meeting Room 1.23",
-            "availability": "0000011011001100000000000000001111111100"
+            "availability": "0011001100001100000011111111000000000000"
         },
         {
             "name": "Meeting Room 1.24",
-            "availability": "0000001111000000000000000000000000110000"
+            "availability": "0011111111111100000000111100000000000000"
         },
         {
             "name": "Meeting Room 1.25",
-            "availability": "0000000010110000000011000000000000000000"
+            "availability": "0000001111110000000011001111000011000000"
         }
     ]
 };
@@ -416,9 +416,9 @@ const manualSnapshot = {
 function renderFallback(message) {
     const status = document.getElementById("updated");
     if (todayKey() === manualSnapshot.date &&
-        Date.now() < Date.parse("2026-12-15T19:00:00Z")) {
+        Date.now() < Date.parse("2026-12-16T19:00:00Z")) {
         render(manualSnapshot);
-        status.textContent = "Outlook snapshot: 15 Dec, 10:10 GMT (not live)";
+        status.textContent = "Outlook snapshot: 16 Dec, 09:34 GMT (not live)";
     } else {
         render(null);
         status.textContent = message;
